@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070a16">
+<title>Vamos Querer?</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-stage="0">
+<canvas id="bg"></canvas>
+<canvas id="fx"></canvas>
+<div id="flash"></div>
+
+<main id="app">
+
+  <!-- 1. INÍCIO -->
+  <section class="screen active" id="s-start">
+    <div class="start-box">
+      <p class="tag">Nova missão disponível</p>
+      <h1 class="glitch" data-text="Vamos Querer?">Vamo Querer?</h1>
+      <div class="player"><span>Jogador</span><strong id="name"></strong></div>
+      <p id="intro" class="intro"></p>
+      <button class="btn btn-main" id="btn-start" type="button"><span>Vamo?</span></button>
+    </div>
+  </section>
+
+  <!-- 2. PERGUNTAS -->
+  <section class="screen" id="s-quiz">
+    <div class="hud">
+      <div class="hud-row"><span id="phase" class="phase">Fase 1</span><span id="count" class="count">0/4</span></div>
+      <div class="bar"><div id="bar-fill"></div></div>
+    </div>
+    <div class="panel q-card" id="card">
+      <h2 id="qtext"></h2>
+      <div id="opts" class="opts"></div>
+      <div id="fb" class="fb" role="status" aria-live="polite"></div>
+      <button class="btn btn-main hidden" id="btn-next" type="button"><span>Próxima fase</span></button>
+    </div>
+  </section>
+
+  <!-- 3. VITÓRIA -->
+  <section class="screen" id="s-win">
+    <div class="win-box">
+      <p class="tag">Missão cumprida</p>
+      <h1 class="win-title" id="win-title">Vamooooo</h1>
+      <p id="win-msg" class="intro"></p>
+      <button class="btn btn-gold" id="btn-gift" type="button"><span>Pegar Presentinho</span></button>
+    </div>
+  </section>
+
+  <!-- 4. BAÚ -->
+  <section class="screen" id="s-chest">
+    <p class="tag">Baú Hextec</p>
+    <button class="chest" id="chest" type="button" aria-label="Abrir baú">
+      <span class="rune-ring"></span>
+      <span class="beam"></span>
+      <span class="sparks" id="sparks"></span>
+      <svg viewBox="0 0 200 170" width="270" height="230" aria-hidden="true">
+        <defs>
+          <linearGradient id="gBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a63"/><stop offset="1" stop-color="#0a1033"/></linearGradient>
+          <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0e6d2"/><stop offset=".5" stop-color="#c8aa6e"/><stop offset="1" stop-color="#8a6a2f"/></linearGradient>
+          <radialGradient id="gGlow"><stop offset="0" stop-color="#e9fdff"/><stop offset=".4" stop-color="#0bc4e3"/><stop offset="1" stop-color="#0bc4e3" stop-opacity="0"/></radialGradient>
+        </defs>
+        <ellipse cx="100" cy="158" rx="78" ry="9" fill="#000" opacity=".45"/>
+        <ellipse class="inner-glow" cx="100" cy="82" rx="62" ry="22" fill="url(#gGlow)"/>
+        <rect x="30" y="82" width="140" height="70" rx="7" fill="url(#gBody)" stroke="url(#gGold)" stroke-width="3"/>
+        <rect x="30" y="100" width="140" height="6" fill="url(#gGold)" opacity=".85"/>
+        <rect x="46" y="82" width="10" height="70" fill="url(#gGold)"/><rect x="144" y="82" width="10" height="70" fill="url(#gGold)"/>
+        <g class="lid">
+          <path d="M30 82 Q30 28 100 28 Q170 28 170 82 Z" fill="url(#gBody)" stroke="url(#gGold)" stroke-width="3"/>
+          <path d="M46 82 Q46 34 56 31 L56 82Z M144 82 Q144 34 134 31 L134 82Z" fill="url(#gGold)"/>
+          <path d="M30 82 L170 82" stroke="url(#gGold)" stroke-width="6"/>
+          <path d="M100 30 L100 82" stroke="#0bc4e3" stroke-opacity=".5" stroke-width="2"/>
+        </g>
+        <path class="gem" d="M100 88 L112 100 L100 118 L88 100Z" fill="#0bc4e3" stroke="#f0e6d2" stroke-width="2"/>
+      </svg>
+    </button>
+    <p class="hint" id="chest-hint">Toque no baú</p>
+  </section>
+
+  <!-- 5. RECOMPENSA -->
+  <section class="screen" id="s-reward">
+    <div class="reward-box">
+      <p class="rarity">Recompensa lendária</p>
+      <h1 class="reward-title">PARABÉNS, INVOCADOR!</h1>
+      <p class="reward-sub">Você desbloqueou sua recompensa de aniversário!</p>
+      <div class="rp-card">
+        <div class="rp-coin"><b>RP</b></div>
+        <code id="code">SEU-CODIGO-RP-AQUI</code>
+      </div>
+      <button class="btn btn-gold" id="btn-copy" type="button"><span>COPIAR CÓDIGO</span></button>
+      <p class="final-msg" id="final-msg"></p>
+    </div>
+  </section>
+
+</main>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
